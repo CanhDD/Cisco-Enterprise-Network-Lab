@@ -52,6 +52,9 @@ Sử dụng các lệnh Cisco IOS để kiểm tra hoạt động của hệ th�
 ### 7.4.Hình ảnh kết quả kiểm tra kết nối và hoạt động của hệ thống.
 - ![Ping VLAN](pingvlan.png)
 - ![OSPF Neighbor](ospfnei.png)
-- ![EtherChannel](etherchannel.png;etherchannel2.png;etherchannel3.png)
-- ![Gre-Tunnel](tunnel.png;tunnel2.png)
+- ![EtherChannel](etherchannel.png)
+- ![EtherChannel](etherchannel2.png)
+- ![EtherChannel](etherchannel3.png)
+- ![Gre-Tunnel](tunnel.png)
+- ![Gre-Tunnel](tunnel2.png)
 - ![Routing Table](table.png)
