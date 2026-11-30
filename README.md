@@ -21,6 +21,7 @@ Hệ thống bao gồm:
 - Các VLAN đại diện cho những phòng ban và khu vực mạng khác nhau.
 - Máy chủ cung cấp các dịch vụ mạng.
 - Hệ thống kết nối giữa mạng nội bộ và Internet mô phỏng.
+- ![Sơ đồ mạng doanh nghiệp](topology.png)
 
 ## 4. Nội dung triển khai
 - Thiết kế sơ đồ mạng tổng thể trên Cisco Packet Tracer.
