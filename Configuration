@@ -1,0 +1,335 @@
+Dist-1************************
+en
+conf t
+int g0/1
+no switchport
+ip add 172.16.2.2 255.255.255.0
+ex
+int rang f0/1-2
+sw trunk encap dot1q
+sw mo trunk
+channel-group 1 mode active
+ex
+int rang f0/3-4
+sw trunk encap dot1q
+sw mo tr
+channel-group 2 mode desirable
+ex
+
+vtp ver 2
+vtp mode server
+vtp domain bkacad
+vtp pass cisco
+
+vlan 30
+ex
+vlan 40
+ex
+
+ip routing
+int vlan 30
+ip add 172.16.30.1 255.255.255.0
+ip helper-address 172.16.2.1
+ex
+int vl 40
+ip add 172.16.40.1 255.255.255.0
+ex
+
+router ospf 1
+net 172.16.2.0 0.0.0.255 area 1
+net 172.16.30.0 0.0.0.255 area 1
+net 172.16.40.0 0.0.0.255 area 1
+pass vlan 30
+pass vlan 40
+ex
+
+ip access-list extended Service
+deny udp 172.16.30.0 0.0.0.255 10.0.100.0 0.0.0.255 eq tftp
+deny tcp 172.16.30.0 0.0.0.255 10.0.100.0 0.0.0.255 eq smtp
+deny tcp 172.16.30.0 0.0.0.255 10.0.100.0 0.0.0.255 eq pop3
+permit ip any any
+ex
+
+int vl 30
+ip access-group Service in
+ex
+
+Acc-1*****************************
+en
+conf t
+int rang f0/1-2
+sw mo trunk
+channel-group 1 mode active
+ex
+int rang f0/3-4
+sw mo tru
+channel-group 3 mode active
+ex
+
+vtp ver 2
+vtp mode client
+vtp domain bkacad
+vtp pass cisco
+
+int rang f0/5-24
+sw mo acc
+sw acc vl 30
+spanning-tree portfast
+spanning-tree bpduguard enable
+ex
+
+spanning-tree vlan 30 root primary
+spanning-tree vlan 40 root secondary
+
+Acc-2*****************************
+en
+conf t
+int rang f0/1-2
+sw mo trunk
+channel-group 2 mode desirable
+ex
+int rang f0/3-4
+sw mo tru
+channel-group 3 mode active
+ex
+
+vtp ver 2
+vtp mode client
+vtp domain bkacad
+vtp pass cisco
+
+int rang f0/5-24
+sw mo acc
+sw acc vl 40
+spanning-tree portfast
+spanning-tree bpduguard enable
+ex
+
+spanning-tree vlan 40 root primary
+spanning-tree vlan 30 root secondary
+
+Acc-3*************************
+en
+conf t
+vlan 10
+ex
+vlan 20
+ex
+int g0/1
+sw mo trunk
+ex
+int rang f0/1-10
+sw mo acc
+sw acc vl 10
+spanning-tree portfast
+spanning-tree bpduguard enable
+switchport port-security max 5
+switchport port-security violation restrict
+sw port-se mac sticky
+ex
+
+int rang f0/11-24
+sw mo acc
+sw acc vl 20
+spanning-tree portfast
+spanning-tree bpduguard enable
+switchport port-security max 2
+switchport port-security violation restrict
+sw port-se mac sticky
+ex
+
+
+Acc-4**************************
+en
+conf t
+int g0/1
+sw mo trunk
+ex
+vlan 50
+ex
+vl 60
+ex
+int rang f0/1-10
+sw mo acc
+sw acc vl 50
+spanning-tree portfast
+spanning-tree bpduguard enable
+ex
+int rang f0/11-24
+sw mo acc
+sw acc vl 60
+spanning-tree portfast
+spanning-tree bpduguard enable
+ex
+
+
+Core*************************
+en
+conf t
+int g0/1
+no shutdown
+ex
+int g0/1.10
+encap dot1q 10
+ip add 10.10.10.1 255.255.255.0
+ip helper 172.16.1.1
+ex
+int g0/1.20
+encap dot1q 20
+ip add 10.10.20.1 255.255.255.0
+ex
+
+router ospf 1
+net 172.16.1.0 0.0.0.255 area 1
+net 10.10.10.0 0.0.0.255 area 1
+net 10.10.20.0 0.0.0.255 area 1
+passive g0/1.10
+passive g0/1.20
+ex
+
+
+
+GATE-2*************************
+en
+conf t
+int g0/0
+no shutdown
+ex
+int g0/0.50
+encap dot1q 50
+ip add 192.168.50.1 255.255.255.0
+ex
+int g0/0.60
+encap dot1q 60
+ip add 192.168.60.1 255.255.255.0
+ex
+
+ip route 0.0.0.0 0.0.0.0 200.0.100.2
+
+ip access-list extended NAT
+deny ip 192.168.0.0 0.0.255.255 10.0.0.0 0.255.255.255
+deny ip 192.168.0.0 0.0.255.255 172.16.0.0 0.15.255.255
+permit ip 192.168.0.0 0.0.255.255 any
+ex
+
+ip nat inside source list NAT interface s0/0/1 overload
+
+int s0/0/1
+ip nat outside
+ex
+int g0/0.50
+ip nat inside
+ex
+int g0/0.60
+ip nat inside
+ex
+
+int tunnel 0
+ip add 192.168.90.2 255.255.255.0
+tunnel source s0/0/1
+tunnel destination 100.0.100.1
+tunnel mode gre ip
+ex
+ip route 10.0.0.0 255.0.0.0  192.168.90.1
+ip route 172.16.0.0 255.240.0.0 192.168.90.1
+
+GATE-1***********************
+en
+conf t
+router ospf 1
+net 10.0.1.0 0.0.0.3 area 0
+net 10.0.2.0 0.0.0.3 area 0
+net 172.16.1.0 0.0.0.255 area 1
+net 172.16.2.0 0.0.0.255 area 1
+default-information originate
+ex
+
+ip route 0.0.0.0 0.0.0.0 100.0.100.2
+
+ip access-list extended NAT
+deny ip 10.0.0.0 0.255.255.255 192.168.0.0 0.0.255.255
+deny ip 172.16.0.0 0.15.255.255 192.168.0.0 0.0.255.255
+permit ip 10.0.0.0 0.255.255.255 any
+permit ip 172.16.0.0 0.15.255.255 any
+exit
+
+ip nat inside source list NAT interface s0/0/0 overload
+
+ip nat inside source static 10.0.100.90 100.0.100.3
+ip nat inside source static 10.0.100.100 100.0.100.4
+
+
+int g0/1
+ip nat inside
+ex
+int g0/0
+ip nat inside
+ex
+int s0/0/1
+ip nat inside
+ex
+int s0/1/1
+ip nat inside
+ex
+int s0/0/0
+ip nat outside
+ex
+
+ip dhcp pool Instructor
+net 10.10.10.0 255.255.255.0
+default-router 10.10.10.1
+dns 10.0.100.110
+ex
+ip dhcp excluded-address 10.10.10.1 10.10.10.10
+
+
+ip dhcp pool Student
+net 172.16.30.0 255.255.255.0
+default-router 172.16.30.1
+dns 8.8.8.10
+ex
+ip dhcp excluded-address 172.16.30.1 172.16.30.10
+
+int tunnel 0
+ip add 192.168.90.1 255.255.255.0
+tunnel source s0/0/0
+tunnel destination 200.0.100.1
+tunnel mode gre ip
+ex
+
+ip route 192.168.0.0 255.255.0.0 192.168.90.2
+
+Data-1*****************************
+en
+conf t
+router ospf 1
+net 10.0.1.0 0.0.0.255 area 0
+net 10.0.100.0 0.0.0.255 area 0
+ex
+int g0/0
+standby version 2
+standby 1 ip 10.0.100.10
+standby 1 priority 120
+standby 1 preempt
+ex
+
+
+Data-2*****************************
+en
+conf t
+router ospf 1
+net 10.0.2.0 0.0.0.255 area 0
+net 10.0.100.0 0.0.0.255 area 0
+ex
+
+int g0/0
+standby version 2
+standby 1 ip 10.0.100.10
+standby 1 priority 110
+standby 1 preempt
+ex
+
+
+
+
+
