@@ -33,7 +33,7 @@ Hệ thống bao gồm:
 - Cấu hình kết nối WAN giữa các Router.
 - Thiết lập GRE Tunnel.
 - Cấu hình và kiểm tra các dịch vụ DNS, Email và TFTP.
-- ![Lab cấu hình](packet-tracer.pkt).
+- (packet-tracer.pkt).
 
 ## 5. Kiểm tra và xử lý sự cố
 Sử dụng các lệnh Cisco IOS để kiểm tra hoạt động của hệ thống:
