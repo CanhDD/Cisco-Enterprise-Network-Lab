@@ -45,6 +45,8 @@ Sử dụng các lệnh Cisco IOS để kiểm tra hoạt động của hệ th�
 - Cisco Packet Tracer.
 
 ## 7. Tài liệu dự án
+### 7.1. File lệnh cấu hình
+- [Cấu hình](Configuration)
 ### 7.1.File mô phỏng hệ thống mạng (.pkt).
 - [Tải xuống Cisco Packet Tracer Lab](packet-tracer.pkt)
 ### 7.3.Hình ảnh sơ đồ topology.
