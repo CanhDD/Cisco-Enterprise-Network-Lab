@@ -21,7 +21,6 @@ Hệ thống bao gồm:
 - Các VLAN đại diện cho những phòng ban và khu vực mạng khác nhau.
 - Máy chủ cung cấp các dịch vụ mạng.
 - Hệ thống kết nối giữa mạng nội bộ và Internet mô phỏng.
-- ![Sơ đồ mạng doanh nghiệp](topology.png)
 
 ## 4. Nội dung triển khai
 - Thiết kế sơ đồ mạng tổng thể trên Cisco Packet Tracer.
@@ -33,7 +32,6 @@ Hệ thống bao gồm:
 - Cấu hình kết nối WAN giữa các Router.
 - Thiết lập GRE Tunnel.
 - Cấu hình và kiểm tra các dịch vụ DNS, Email và TFTP.
-- (packet-tracer.pkt).
 
 ## 5. Kiểm tra và xử lý sự cố
 Sử dụng các lệnh Cisco IOS để kiểm tra hoạt động của hệ thống:
@@ -48,6 +46,7 @@ Sử dụng các lệnh Cisco IOS để kiểm tra hoạt động của hệ th�
 
 ## 7. Tài liệu dự án
 - File mô phỏng hệ thống mạng (.pkt).
+- [Tải xuống Cisco Packet Tracer Lab](packet-tracer.pkt)
 - Hình ảnh sơ đồ topology.
-- Các cấu hình thiết bị Router và Switch.
+- ![Sơ đồ mạng doanh nghiệp](topology.png)
 - Hình ảnh kết quả kiểm tra kết nối và hoạt động của hệ thống.
