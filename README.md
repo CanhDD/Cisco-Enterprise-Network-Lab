@@ -50,7 +50,7 @@ Sử dụng các lệnh Cisco IOS để kiểm tra hoạt động của hệ th�
 ### 7.3.Hình ảnh sơ đồ topology.
 - ![Sơ đồ mạng doanh nghiệp](topology.png)
 ### 7.4.Hình ảnh kết quả kiểm tra kết nối và hoạt động của hệ thống.
-- ![Ping VLAN] (pingvlan.png)
+- ![Ping VLAN](pingvlan.png)
 - ![OSPF Neighbor](ospfnei.png)
 - ![EtherChannel](etherchannel.png;etherchannel2.png;etherchannel3.png)
 - ![Gre-Tunnel](tunnel.png;tunnel2.png)
