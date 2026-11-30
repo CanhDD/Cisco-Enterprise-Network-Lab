@@ -50,4 +50,5 @@ Sử dụng các lệnh Cisco IOS để kiểm tra hoạt động của hệ th�
 - Hình ảnh sơ đồ topology.
 - ![Sơ đồ mạng doanh nghiệp](topology.png)
 - Hình ảnh kết quả kiểm tra kết nối và hoạt động của hệ thống.
-- ![Ping VLAN](ping vlan.png)
+- ![Ping VLAN](pingvlan.png)
+- 
