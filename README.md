@@ -45,12 +45,12 @@ Sử dụng các lệnh Cisco IOS để kiểm tra hoạt động của hệ th�
 - Cisco Packet Tracer.
 
 ## 7. Tài liệu dự án
-- File mô phỏng hệ thống mạng (.pkt).
+### 7.1.File mô phỏng hệ thống mạng (.pkt).
 - [Tải xuống Cisco Packet Tracer Lab](packet-tracer.pkt)
-- Hình ảnh sơ đồ topology.
+### 7.3.Hình ảnh sơ đồ topology.
 - ![Sơ đồ mạng doanh nghiệp](topology.png)
-- Hình ảnh kết quả kiểm tra kết nối và hoạt động của hệ thống.
-- ![Ping VLAN](pingvlan.png)
+### 7.4.Hình ảnh kết quả kiểm tra kết nối và hoạt động của hệ thống.
+- ![Ping VLAN] (pingvlan.png)
 - ![OSPF Neighbor](ospfnei.png)
 - ![EtherChannel](etherchannel.png;etherchannel2.png;etherchannel3.png)
 - ![Gre-Tunnel](tunnel.png;tunnel2.png)
